@@ -1,0 +1,221 @@
+
+<html>
+
+<head>
+    <title>Thenejo's Corner of The Internet</title>
+    <style>
+
+        :root
+        {
+            --txt_color: #F1F7ED;
+            --bg_color: #171219;
+            --bg1_color:#261E2A;
+            --rose_wood: #b33951;
+
+            --home_dis: block;
+            --photo_dis: none;
+            --texts_dis: none;
+            --coffee_dis: none;
+        }
+
+        .h_container {
+            display: flex;
+            justify-content: center;
+        }
+        .container2{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+        }
+        .navbar{
+              padding: 10px;
+              border: 10px ;
+              border-radius: 10px;
+              margin-left: 1%;
+              margin-right: 1%;
+              margin-bottom: 2%;
+              border-color: var(--rose_wood);
+              background-color: var(--bg1_color);
+              height: 155.5px;
+              overflow-x: hidden;
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+        }
+        .leftbars{
+              padding: 10px;
+              border: 10px ;
+              margin-left: 2%;
+              margin-right: 2%;
+              background-color: var(--bg_color);
+              height:auto;
+        }
+        .story
+        {
+            height: auto;
+            padding: 10px;
+            background-color: var(--bg1_color);
+            border: 10px ;
+            border-radius: 10px;
+            margin-left: 2%;
+            margin-right: 2%;
+            margin-bottom: 2%;
+        }
+        .centralspace
+        {
+            padding: 10px;
+            border: 10px ;
+            border-radius: 10px;
+            margin-bottom: 2%;
+            border-color: var(--rose_wood);
+            background-color: var(--bg1_color);
+            height: 700px;
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            width: 800px;
+        }
+        p, pre, address, sub{
+            color: var(--txt_color);
+        }
+
+        body {
+            text-align: center;
+            background-color: var(--bg_color);
+        }
+        h1 {color: var(--rose_wood);}
+        a {
+            text-decoration: none;
+            background: none;
+            color: var(--txt_color);
+            font-size: 20px;
+            border: 0px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        a:hover
+        {
+            color: var(--rose_wood);
+            background: none;
+            cursor: default;
+        }
+
+
+        .heading
+        {
+            font-size: 40px;
+        }
+    </style>
+
+    <script>
+      var r=document.querySelector(':root');
+      function changeCenter(nm)
+      {
+        r.style.setProperty("--home_dis","none");
+        r.style.setProperty("--photo_dis","none");
+        r.style.setProperty("--texts_dis","none");
+        r.style.setProperty("--coffee_dis","none");
+        r.style.setProperty(nm,"block");
+        return false
+      }
+    </script>
+
+    <h1 style="font-size: 46;">Thenejo</h1>
+    <hr>
+</head>
+
+
+<body>
+    <link rel="icon" type="image/x-icon" href="pictures/icon.png">
+    <div class="h_container" style="max-width: 100%;">
+        <!--left bar -->
+        <div class="leftbars">
+            <div class="navbar">
+                    <a onclick="javascript:changeCenter('--home_dis')">Home</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--texts_dis')">Texts</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--photo_dis')">Photoghrapy</a>
+                    <br>
+                    <a onclick="changeCenter('--coffee_dis')">Coffees</a>
+                    <br>
+                    <a onclick="changeCenter('--home_dis')">Games</a>
+
+            </div>
+            <div class="story" style="align-items: center;">
+                    <p>Status</p>
+                    <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
+                    <address>Ağaç oldum</address>
+            </div>
+        </div>
+        <!--center space--->
+        <div class="centralspace">
+            <!--home start-->
+            <div style="display: var(--home_dis);">
+                <p style="font-size:24;">Home <del> my guest</del> <mark>random person of the internet</mark>, <ins>my</ins> <strong>name</strong> is <br> <b style="font-size: 30;">Thenejo</b> <sup>then jo</sup> <sub>the nejo</sub> <br>and <em>I</em> do <i>stuff</i>(of all kinds)</p>
+                <pre style="text-align: center;">
+                Tonight I wanna
+                play a game
+                that I plated
+                in my brain
+                </pre>
+                <!--commented -->
+                <br>
+                <img src="pictures/pcucuma.jpeg" width="160" height="300" alt="lacucuma" usemap="#cucumamap">
+                <map name="cucumamap">
+                    <area shape="rect"coords="0,0,160,300"href="https://sandboxcoffee.de/collections/coffee">
+                </map>
+                <address>the is a picture of coffe cucuma</address>
+            </div>
+            <!--home end-->
+            <!--texts start -->
+            <div style="display: var(--texts_dis); align-items: start;">
+                <p class="heading">Blog like Texts</p>
+                <div style="">
+                    <a href="texts/grisbreakup/text.html">•On Gris and Breaking Up </a><sub>29.06.2026</sub>
+                    <br>
+                    <a href="texts/2025coffeeyear/text.html">•My 2025 in Coffee </a><sub>29.12.2025</sub>
+                    <br>
+                    <a href="texts/citiessquare/text.html">•How I approach designing a public square in my Cities Skylines City</a><sub>26.11.2025</sub>
+                </div>
+            </div>
+            <!--texts end -->
+        </div>
+
+        <!--right bar -->
+        <div class="leftbars">
+            <div class="navbar">
+                    <a>Home</a>
+                    <br>
+                    <a>Photography</a>
+                    <br>
+                    <a>Texts/Blog/Articles</a>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a>Coffees</button>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a>Coffees</a>
+                    <br>
+                    <a href="texts/grisbreakup/grisbreakup.html">Coffees</a>
+            </div>
+            <div class="story" style="align-items: center;">
+                    <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
+                    <p>Instagram Story'ish Update?s</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+
+
+</html>
