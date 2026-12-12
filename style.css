@@ -1,0 +1,130 @@
+
+:root
+{
+    --txt_color: #F1F7ED;
+    --bg_color: #171219;
+    --bg1_color:#261E2A;
+    --rose_wood: #b33951;
+
+    --home_dis: block;
+    --photo_dis: none;
+    --texts_dis: none;
+    --coffee_dis: none;
+}
+
+.h_container {
+    display: flex;
+    justify-content: center;
+}
+.container2{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+}
+.navbar{
+      padding: 10px;
+      border: 10px ;
+      border-radius: 10px;
+      margin-left: 1%;
+      margin-right: 1%;
+      margin-bottom: 2%;
+      border-color: var(--rose_wood);
+      background-color: var(--bg1_color);
+      height: 155.5px;
+      overflow-x: hidden;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+}
+.leftbars{
+      padding: 10px;
+      border: 10px ;
+      border-radius: 10px;
+      margin-left: 2%;
+      margin-right: 2%;
+      background-color: var(--bg_color);
+      height:auto;
+}
+.story
+{
+    height: auto;
+    padding: 10px;
+    background-color: var(--bg1_color);
+    border: 10px ;
+    border-radius: 10px;
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-bottom: 2%;
+}
+.centralspace
+{
+    padding: 10px;
+    border: 10px ;
+    border-radius: 10px;
+    margin-bottom: 2%;
+    border-color: var(--rose_wood);
+    background-color: var(--bg1_color);
+    height: 700px;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    width: 800px;
+}
+p, pre, address, sub{
+    color: var(--txt_color);
+}
+
+body {
+    text-align: center;
+    background-color: var(--bg_color);
+}
+h1 {color: var(--rose_wood);}
+a {
+    text-decoration: none;
+    background: none;
+    color: var(--txt_color);
+    font-size: 20px;
+    border: 0px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+a:hover
+{
+    color: var(--rose_wood);
+    background: none;
+    cursor: default;
+}
+
+
+.heading
+{
+    font-size: 40px;
+}
+
+.row {
+ display: flex;
+ flex-wrap: wrap;
+ padding: 0 4px;
+}
+
+/* Create four equal columns that sits next to each other */
+.column {
+ flex: 50%;
+ max-width: 48%;
+ padding: 0 4px;
+}
+
+.column img {
+ margin-top: 8px;
+ vertical-align: middle;
+ align-self: center;
+ width: 100%;
+}
+
+@media (max-aspect-ratio: 4/3) {
+
+    .column {
+        flex: 100%;
+        max-width: 96%;
+        padding : 0 4px;
+    }
+}
