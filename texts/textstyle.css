@@ -1,0 +1,85 @@
+:root {
+    --background: #171219;
+    --text: #F1F7ED;
+    --container: #252525;
+    --mainfont: Verdana, Geneva, sans-serif;
+}
+[data-theme="dark"] {
+    --background: #F1F7ED;
+    --text: #171219;
+    --container: #eeeeee;
+    --taw: 40%;
+}
+
+.h-container
+{
+    display: flex;
+    max-height: auto;
+}
+
+
+
+body
+{
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.8s, color 0.8s;
+    font-family: var(--mainfont);
+}
+
+pre
+{
+    margin: auto;
+    white-space: pre-wrap;
+    text-align: left;
+    overflow-wrap: break-word;
+
+}
+img
+{
+    display: block;
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 0px;
+    object-fit: fill;
+    transition: max-width 0.3s;
+}
+span{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: clamp(10px, 1.5vw, 20px);
+    transition: font-size 0.5s;
+}
+
+@media (max-aspect-ratio: 3/3){
+
+    pre {
+        max-width: 80%;
+    }
+    img {
+        max-width: 80%;
+    }
+
+}
+@media (min-aspect-ratio: 3/3) {
+    pre {
+        max-width: 40%;
+    }
+    img {
+        max-width: 80%;
+        }
+}
+@media (max-width:768px) {
+    pre
+    {
+        max-width: 80%;
+    }
+    img
+    {
+        max-width: 80%;
+        }
+    span{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: clamp(16px, 1.5vw, 28px);
+    }
+}

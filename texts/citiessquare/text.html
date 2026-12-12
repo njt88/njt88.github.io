@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="../textstyle.css">
+
+<title>How I approach designing a public square in my Cities Skylines City</title>
+<script>
+
+/*function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+}
+window.addEventListener("load",function(){
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+      document.documentElement.setAttribute("data-theme", "light");
+  }
+  });*/
+function myFunction(){
+  var text= `
+   <style>
+   adress{
+    display: block;
+    font-size: clamp(8px, 1.5vw, 12px);
+    text-align: center;
+    margin: auto;
+    font-style: italic;
+   }
+   </style>
+  (This is sort of a rewritten version of my old Reddit post)
+  <img src="1.png">
+  <adress>Old Square (Close Up)</adress>
+  <img src="2.png">
+  <adress>The New Square (Close Up)</adress>
+  First I want to present the new and old version of the square for you to compare.
+  <img src="3.png">
+  <adress>Old Square</adress>
+  <img src="4.png">
+  <adress>Landuse Map of the Old Square</adress>
+  The meanings of the colors for the drawn parts:
+
+  -Black = Dedicated for Vechicle Traffic (Dotted = Busway)
+
+  -Blue = Tramways
+
+  -Yellow = Bike Paths
+
+  -Purple = Pedestrian Areas and Pedestrian Paths
+
+  -Orange = Space Dedicated for the School
+
+  -Red = Transit Stops (Square=Bus - Triangle=Metro/Subway - Dot=Tram - Line=Train)
+
+  <hr>
+
+  Hi Everyone, I had this junction and square on one of the sides of my main station and I wasn't very happy with how car friendly and pedestrian unfriendly it was so I decided to redesign it. My main goals were making the square more pedestrian friendly, making the transfers easier and safer, increasing the amount of greenery and not affecting the existing transit lines too much.
+
+  To make it more pedestrian friendly my first target to eliminate was the (2+1)2 lane road right in front of the main station and the parts of the junction right next to the main station. To do that I diverted the traffic of the (2+1)2 lane road to the road parallel to it with a lane in each direction, I didn't need to add any lanes due to the traffic volumes already being low on the (2+1)*2 lane road. I left the tram tracks on the place of the road and designed the junction with the parallel road and space savings in mind. I also changed the junction on the right, as the entrance of the parallel road was to the left of its predecessor. These changes also allowed me to have a bigger square/park, in turn letting me add extra greenery.
+
+  To make transfers easier I tried to put all the stops close to each other and on a path as linear as possible with no road crossings. There were a lot of bus lines which terminated at the old roundabout like junction so I had to keep a loop in the junction for the busses which terminated there. I also separated the platforms of two tram lines which used combined tracks in this section.
+
+  I believe the new version is much better in almost every aspect with better pedestrian flow, easier transfers, less car noises, better safety. Before I felt like it would only be an annoying transfer but now I can see it a place where people would actually like to be in. I hope you liked it too.
+
+  <img src="5.png">
+  <adress>Landuse Map of the New Square</adress>
+
+  The meanings of the colors for the drawn parts:
+
+  -Black = Dedicated for Vechicle Traffic (Dotted = Busway)
+
+  -Blue = Tramways
+
+  -Yellow = Bike Paths
+
+  -Purple = Pedestrian Areas and Pedestrian Paths
+
+  -Orange = Space Dedicated for the School
+
+  -Red = Transit Stops (Square=Bus - Triangle=Metro/Subway - Dot=Tram - Line=Train)
+
+  (I forgot to put the tram stop on the right side of the screenshot on the drawn version of new version)
+
+  <img src="6.png">
+  <adress>The New Square</adress>
+
+  Another aspect of the new version is that its also a lot more future proof in comparison. The amount of Trams that went through here has increased with the growth of the city and the old square with only one platform for trams couldn't hold up with the increasing demand. Now with the second platform more trams can utilize this station. The space given to cars has also been greatly reduced with the amount of crossings needed for any transfers going from a minimum of 2 to a maximum of 1. The only seemingly possible negative impact of the new square design is in cases of emergency, for example if a bus breaks down on the loop, blocking the main road it could lead to serious traffic backup due to the alternative routes being a lot longer than this one. In that case on of the pedestrian streets could be opened to traffic in order to no interrupt damaging the flow of traffic. This would obviously come with the disadvantage of possibly damaging the pedestrian street.
+
+  <img src="7.png">
+  <adress>New Northern Intersection of the New Square</adress>
+
+  Thank you for reading through!
+`
+ document.getElementById("myText").innerHTML = text;
+}
+</script>
+
+
+</head>
+
+
+
+<body style=" text-align: center;" onload="myFunction()">
+        <div class="h-container">
+            <p style=" font-size: 46px;width: var(--taw); margin: auto; margin-bottom: 5%;"><b>How I approach designing a public square in my Cities Skylines City</b><sub style="font-size: 18px;">29/12/2025</sub></p>
+            <!--<button style="margin-top: 1%; margin-left: 90%; height: 40px; width: 80px; position: absolute;" onclick="toggleTheme()">Change Theme</button>-->
+        </div>
+
+<div>
+    <pre><span id="myText"></span></pre>
+    <a style="align-self: center; margin: auto; font-size: 30px;" href="../../index.html">go back</a>
+</div>
+</body>
