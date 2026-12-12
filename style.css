@@ -44,6 +44,15 @@
       background-color: var(--bg_color);
       height:auto;
 }
+.rightbars{
+      padding: 10px;
+      border: 10px ;
+      border-radius: 10px;
+      margin-left: 2%;
+      margin-right: 2%;
+      background-color: var(--bg_color);
+      height:auto;
+}
 .story
 {
     height: auto;
@@ -69,7 +78,20 @@
     scrollbar-width: none;
     width: 800px;
 }
-p, pre, address, sub{
+
+.centerboxelement
+{
+    padding: 10px;
+    border: 10px ;
+    border-radius: 10px;
+    margin-left: 2%;
+    margin-right: 2%;
+    background-color: var(--bg_color);
+    height:auto;
+    width: auto;
+}
+
+q, p, pre, address, sub{
     color: var(--txt_color);
 }
 
@@ -126,5 +148,9 @@ a:hover
         flex: 100%;
         max-width: 96%;
         padding : 0 4px;
+    }
+    .rightbars
+    {
+        display: none;
     }
 }
