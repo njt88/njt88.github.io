@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="../textstyle.css">
+
+<title>Silken Bond</title>
+<script>
+
+/*function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+}
+window.addEventListener("load",function(){
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+      document.documentElement.setAttribute("data-theme", "light");
+  }
+  });*/
+function myFunction(){
+  var text= `
+    This is a poem I wrote for an English lesson task, where I had to write a sheakspearean sonnet. Which got published on our school magazine.
+
+    <h2>Only Time May Reveal Shall The Silken Bond Wither<h2>
+
+    <i>My being, admireth in thine gale eyes.
+    The image procured, a palace lost to ivy,
+    The lights dim as its millrace dries.
+    Light breeze, thine embrace turned sully.
+
+    The storm came and wiped thee.
+    Clings on sickly the flower raised.
+    Headed for the heaven we can't see,
+    The nectar of our stems, not remembered.
+
+    Still bright the sunken sun,
+    Rises unseen, warm in its embrace
+    A seed yearning, its growth undone,
+    Scymore to ascend, not only a memory trace
+
+    In its recalled beauty our compassion in dither,
+    Only time may reveal shall the silken bond wither.</i>
+
+
+    <img src="1.jpg">
+`
+ document.getElementById("myText").innerHTML = text;
+}
+</script>
+
+
+</head>
+
+
+
+<body style=" text-align: center;" onload="myFunction()">
+        <div class="h-container">
+            <p style=" font-size: 46px; width: var(--taw); margin: auto; margin-bottom: 5%;"><b>A Silken Bond Undone</b><sub style="font-size: 18px;">?/04/2026</sub></p>
+            <!--<button style="margin-top: 1%; margin-left: 90%; height: 40px; width: 80px; position: absolute;" onclick="toggleTheme()">Change Theme</button>-->
+        </div>
+
+<div>
+    <pre><span id="myText"></span></pre>
+    <a style="align-self: center; margin: auto; font-size: 30px;" href="../../index.html">go back</a>
+</div>
+</body>
