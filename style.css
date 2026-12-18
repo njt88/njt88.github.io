@@ -4,12 +4,14 @@
     --txt_color: #F1F7ED;
     --bg_color: #171219;
     --bg1_color:#261E2A;
+
     --rose_wood: #b33951;
 
     --home_dis: block;
     --photo_dis: none;
     --texts_dis: none;
     --coffee_dis: none;
+    --me_dis: none;
 }
 
 .h_container {
@@ -22,6 +24,9 @@
     align-items: center;
 }
 .navbar{
+    /* new stuff
+    border: 20px solid var(--bg_color); border-radius: 10px;
+ */
       padding: 10px;
       border: 10px ;
       border-radius: 10px;
