@@ -18,6 +18,10 @@
     display: flex;
     justify-content: center;
 }
+.cf_h_container {
+    display: flex;
+    justify-content: center;
+}
 .container2{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -96,6 +100,24 @@
     width: auto;
 }
 
+.coffeedesc p
+{
+    color: black;
+}
+
+.coffeecard
+{
+    margin-bottom: 2%;
+    padding: 10px;
+    border: 10px ;
+    border-radius: 10px;
+    margin-left: 2%;
+    margin-right: 2%;
+    background-color: wheat;
+    height:auto;
+    width: auto;
+}
+
 q, p, pre, address, sub{
     color: var(--txt_color);
 }
@@ -133,10 +155,17 @@ a:hover
  padding: 0 4px;
 }
 
-/* Create four equal columns that sits next to each other */
+/* Create two equal columns that sits next to each other */
 .column {
  flex: 50%;
  max-width: 48%;
+ padding: 0 4px;
+}
+
+/*same for 4 */
+.column_coffee {
+ flex: 25%;
+ max-width: 24%;
  padding: 0 4px;
 }
 

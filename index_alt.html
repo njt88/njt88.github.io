@@ -1,0 +1,89 @@
+
+<html>
+
+<head>
+    <title>Njt</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+      var r=document.querySelector(':root');
+      function changeCenter(nm)
+      {
+        r.style.setProperty("--home_dis","none");
+        r.style.setProperty("--photo_dis","none");
+        r.style.setProperty("--texts_dis","none");
+        r.style.setProperty("--coffee_dis","none");
+        r.style.setProperty("--me_dis","none")
+        r.style.setProperty(nm,"block");
+        return false
+      }
+    </script>
+
+    <h1 style="font-size: 46;">TBD</h1>
+</head>
+
+
+<body style="background-color: black; <!--background-image: url('bg.png');-->">
+    <div class="h_container">
+        <div class="centralspace" style="border-left: 0px; height: 100%; width: 50%; min-width: 700px;">
+            <div class="h_container" style="height: 200px; text-align: center; margin-bottom: 0px;">
+                <div class="navbar" style="height: 100%; background-color: var(--bg_color); text-align: start; width: 25%;">
+                    <a onclick="javascript:changeCenter('--home_dis')">> Home</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--photo_dis')">> Photoghrapy</a>
+                    <br>
+                    <a onclick="changeCenter('--coffee_dis')">> Coffees</a>
+                    <br>
+                    <a onclick="changeCenter('--home_dis')">> Games</a>
+                    <br>
+                    <a onclick="changeCenter('--me_dis')">> Info about me</a>
+                </div>
+               <!-- -- <img src="lovarcana.png" style="border-radius: 4px; margin-top: 100px; margin-left: -20%; position: absolute; transform: rotate(45deg); max-width: 10%; border: 0.5vw solid var(--bg1_color);"> --->
+               <div style="width: 20px; margin-left: -22%; position: absolute; margin-right: 0px; margin-top: -2000px; background-color: var(--bg1_color); height: 2000%;">hello</div>
+               <div class="h_container" style="border: 2% solid var(--bg_color); height: 100%; border-radius: 10px; background-color: var(--bg_color); width: 75%;">
+                    <div style="width: 60%;">
+                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
+                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
+                        <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
+                    </div>
+                    <img src="me.png" style="border-radius: 50%; max-height: 50%; border-width: 6px; border-color: var(--bg_color); border-style: solid; margin-top: 1%;">
+                </div>
+            </div>
+
+            <div style="margin-left: -50%; margin-top: 0%; position: absolute; width: 200%; height: 20px; background-color: var(--bg1_color); color: var(--bg1_color);">
+
+            </div>
+            <div class="h_container" style="margin-top: 20px; height: 58%; text-align: center; align-self: flex-end;">
+                <div class="navbar" style="height: 100%; background-color: var(--bg_color); text-align: start; width: 25%;">
+                    <a onclick="javascript:changeCenter('--home_dis')">> Home</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
+                    <br>
+                    <a onclick="javascript:changeCenter('--photo_dis')">> Photoghrapy</a>
+                    <br>
+                    <a onclick="changeCenter('--coffee_dis')">> Coffees</a>
+                    <br>
+                    <a onclick="changeCenter('--home_dis')">> Games</a>
+                    <br>
+                    <a onclick="changeCenter('--me_dis')">> Info about me</a>
+                </div>
+                <div class="h_container" style="border: 2% solid var(--bg_color); border-radius: 10px;  background-color: var(--bg_color); width: 75%; height: 100%;">
+                    <div style="width: 60%;">
+                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
+                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
+                        <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
+                    </div>
+                    <img src="me.png" style="border-radius: 50%; max-height: 50%; border-width: 6px; border-color: var(--bg_color); border-style: solid; margin-top: 1%;">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+
+
+</html>
