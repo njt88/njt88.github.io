@@ -17,13 +17,69 @@
         r.style.setProperty(nm,"block");
         return false
       }
+
+
+      async function loadCoffeeData()
+      {
+
+        const response = await fetch("coffee/BqCoffeesSmal.json");
+        const coffeeData = await response.json();
+        /*const coffees = coffeeData.map(coffee => [
+            coffee.coffee_name,
+            coffee.processing,
+            coffee.origin,
+            coffee.height,
+            coffee.taste_descriptors,
+            coffee.roast_date,
+            coffee.image_des,
+            coffee.my_experience]);*/
+        /*document.getElementById("output").textContent = JSON.stringify(coffees, null, 4);*/
+
+        return coffeeData;
+      }
+
+      async function makeCoffeeList()
+      {
+        const coffees= await loadCoffeeData();
+        console.log(coffees)
+        for (i=0;i<coffees.BEANS.length;i++)
+        {
+          var a = coffees.BEANS.length-i-1
+          element=`
+          <div class="coffeecard" style="max-width: 100%;">
+              <div class="cf_h_container" style="justify-content: start;">
+                  <div style="width: 30%; align-self: flex-start;">
+                      <pre style="color: black;" >${coffees.BEANS[a].name} #${a}</pre>
+                      <div style="width: 100%;" >
+                          <img src="coffee/imagesSmal/${coffees.BEANS[a].attachments[0]}" style="max-height: 200px; max-width: 200px">
+                      </div>
+                      <pre style="color: black;" >Roaster: ${coffees.BEANS[a].roaster}</pre>
+                  </div>
+                  <div class="coffeedesc" style="align-self: center;">
+                      <p>Origin: ${coffees.BEANS[a].bean_information[0].country}</p>
+                      <p>Region: ${coffees.BEANS[a].bean_information[0].region}</p>
+                      <p>Variety: ${coffees.BEANS[a].bean_information[0].variety}</p>
+                      <p>Processing: ${coffees.BEANS[a].bean_information[0].processing}</p>
+                      <p>Elevation: ${coffees.BEANS[a].bean_information[0].elevation}</p>
+                  </div>
+                  <div style="align-self: center; margin: auto;">
+                  <h2>Rating</h2>
+                  <h2>${coffees.BEANS[a].rating}</h2>
+                  </div>
+              </div>
+          </div>`;
+          document.getElementById("cof").innerHTML+=element;
+        }
+      }
+
+
     </script>
 
     <h1 style="font-size: 46;">TBD</h1>
 </head>
 
 
-<body style="background-image: url('bg.png');">
+<body style="background-image: url('bg.png');" onload="makeCoffeeList()" >
     <link rel="icon" type="image/x-icon" href="icon.png">
     <div class="h_container" style="max-width: 100%;">
         <!--left bar -->
@@ -150,6 +206,12 @@
                 </div>
             </div>
             <!--photos end -->
+            <!--coffees start-->
+            <div style="display: var(--coffee_dis);" id="cof";>
+                <h2 style="color: peachpuff;" >Coffees...<h2>
+            </div>
+            <!--coffees end-->
+
             <!-- me start -->
             <div style="display: var(--me_dis); text-align: start;">
                 <p>
