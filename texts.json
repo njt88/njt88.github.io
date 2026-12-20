@@ -1,0 +1,27 @@
+[
+  {
+    "name":"On GRIS and Breaking Up",
+    "date":"29.06.2026",
+    "type":"personal",
+    "link":"texts/grisbreakup/text.html"
+  },
+  {
+    "name":"A Silken Bond Undone",
+    "date":"?.04.2026",
+    "type":"personal",
+    "link":"texts/poemofcizgi/text.html"
+  },
+  {
+    "name":"My 2025 in Coffee",
+    "date":"29.12.2025",
+    "type":"coffee",
+    "link":"texts/2025coffeeyear/text.html"
+  },
+  {
+    "name":"How I aproach designing a public square in Cities Skylines",
+    "date":"26.11.2025",
+    "type":"cities",
+    "link":"texts/citiessquare/text.html"
+  }
+
+]
