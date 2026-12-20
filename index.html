@@ -37,41 +37,80 @@
 
         return coffeeData;
       }
-
+      let lastloaded=0;
+      let loaduntil=30;
+      let coffeelistlenght=0;
       async function makeCoffeeList()
       {
         const coffees= await loadCoffeeData();
         console.log(coffees)
-        for (i=0;i<coffees.BEANS.length;i++)
+        coffeelistlenght=coffees.BEANS.length;
+        for (i=lastloaded;i<loaduntil;i++)
         {
           var a = coffees.BEANS.length-i-1
-          element=`
-          <div class="coffeecard" style="max-width: 100%;">
-              <div class="cf_h_container" style="justify-content: start;">
-                  <div style="width: 30%; align-self: flex-start;">
-                      <pre style="color: black;" >${coffees.BEANS[a].name} #${a}</pre>
-                      <div style="width: 100%;" >
-                          <img src="coffee/imagesSmal/${coffees.BEANS[a].attachments[0]}" style="max-height: 200px; max-width: 200px">
-                      </div>
-                      <pre style="color: black;" >Roaster: ${coffees.BEANS[a].roaster}</pre>
-                  </div>
-                  <div class="coffeedesc" style="align-self: center;">
-                      <p>Origin: ${coffees.BEANS[a].bean_information[0].country}</p>
-                      <p>Region: ${coffees.BEANS[a].bean_information[0].region}</p>
-                      <p>Variety: ${coffees.BEANS[a].bean_information[0].variety}</p>
-                      <p>Processing: ${coffees.BEANS[a].bean_information[0].processing}</p>
-                      <p>Elevation: ${coffees.BEANS[a].bean_information[0].elevation}</p>
-                  </div>
-                  <div style="align-self: center; margin: auto;">
-                  <h2>Rating</h2>
-                  <h2>${coffees.BEANS[a].rating}</h2>
-                  </div>
-              </div>
-          </div>`;
-          document.getElementById("cof").innerHTML+=element;
+          if (coffees.BEANS[a].frozenId==""){
+            element=`
+            <div class="coffeecard" style="max-width: 100%;">
+                <div class="cf_h_container" style="justify-content: start;">
+                    <div style="width: 30%; align-self: flex-start;">
+                        <pre style="color: black;" >${coffees.BEANS[a].name} #${a}</pre>
+                        <div style="width: 100%;" >
+                            <img src="coffee/imagesSmal/${coffees.BEANS[a].attachments[0]}" style="max-height: 200px; max-width: 200px">
+                        </div>
+                        <pre style="color: black;" >Roaster: ${coffees.BEANS[a].roaster}</pre>
+                    </div>
+                    <div class="coffeedesc" style="align-self: center; margin: auto; display: block">
+                        <p>Origin: ${coffees.BEANS[a].bean_information[0].country}</p>
+                        <p>Region: ${coffees.BEANS[a].bean_information[0].region}</p>
+                        <p>Variety: ${coffees.BEANS[a].bean_information[0].variety}</p>
+                        <p>Processing: ${coffees.BEANS[a].bean_information[0].processing}</p>
+                        <p>Elevation: ${coffees.BEANS[a].bean_information[0].elevation}</p>
+                    </div>
+                    <div style="align-self: center; margin: auto;">
+                    <h2>Rating</h2>
+                    <h2>${coffees.BEANS[a].rating}</h2>
+                    </div>
+                </div>
+            </div>`;
+            document.getElementById("cof").innerHTML+=element;
+            lastloaded=i+1;
+          }
+
         }
       }
+      function clamp(val,min,max){
+        if (val<min)
+        {
+          return min;
+        }
+        if(val > max){return max;}
+        return val;
+      }
+      function extendCoffeeLoadRange()
+      {
+        let load_range=30;
+        loaduntil+=load_range;
+        lastloaded=clamp(lastloaded,0,coffeelistlenght);
+        makeCoffeeList();
+      }
 
+
+      async function loadTexts()
+      {
+        const response = await fetch("texts.json");
+        const textData = await response.json();
+        const textList = await textData;
+
+        for (i=0;i<textList.length;i++)
+        {
+           element=`
+             <a href="${textList[i].link}">•${textList[i].name} </a><sub>${textList[i].date}</sub>
+             <br>
+             `;
+          document.getElementById("text_selection").innerHTML+=element;
+          }
+        return;
+      }
 
     </script>
 
@@ -79,7 +118,7 @@
 </head>
 
 
-<body style="background-image: url('bg.png');" onload="makeCoffeeList()" >
+<body style="background-image: url('bg.png');" onload="makeCoffeeList(); loadTexts();" >
     <link rel="icon" type="image/x-icon" href="icon.png">
     <div class="h_container" style="max-width: 100%;">
         <!--left bar -->
@@ -168,14 +207,7 @@
             <!--texts start -->
             <div style="display: var(--texts_dis); align-items: start;">
                 <p class="heading">I write some sort of blog/article/diary thing</p>
-                <div style="text-align: left; margin-left: 5%;">
-                    <a href="texts/poemofcizgi/text.html">•A Silken Bond Undone </a><sub>?.04.2026</sub>
-                    <br>
-                    <a href="texts/grisbreakup/text.html">•On Gris and Breaking Up </a><sub>29.06.2026</sub>
-                    <br>
-                    <a href="texts/2025coffeeyear/text.html">•My 2025 in Coffee </a><sub>29.12.2025</sub>
-                    <br>
-                    <a href="texts/citiessquare/text.html">•How I approach designing a public square in my Cities Skylines City </a><sub>26.11.2025</sub>
+                <div style="text-align: left; margin-left: 5%;" id="text_selection">
                 </div>
             </div>
             <!--texts end -->
@@ -207,8 +239,13 @@
             </div>
             <!--photos end -->
             <!--coffees start-->
-            <div style="display: var(--coffee_dis);" id="cof";>
-                <h2 style="color: peachpuff;" >Coffees...<h2>
+            <div style="display: var(--coffee_dis);">
+                <div style="margin-top:-10px; background-color: var(--bg1_color); width: 100%; flex: shrink; display: block; position: static;">
+                    <h2 style="color: peachpuff;" >Coffees...<h2>
+                </div>
+                <div style="padding-top: 70px;" id="cof">
+                </div>
+                <button onclick="extendCoffeeLoadRange();">load more</button>
             </div>
             <!--coffees end-->
 

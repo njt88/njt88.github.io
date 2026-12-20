@@ -100,9 +100,15 @@
     width: auto;
 }
 
+.coffeedesc
+{
+    width: 30%;
+}
+
 .coffeedesc p
 {
     color: black;
+    overflow-x: wrap;
 }
 
 .coffeecard
