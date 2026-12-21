@@ -1,4 +1,5 @@
 
+
 <html>
 
 <head>
@@ -17,17 +18,113 @@
         r.style.setProperty(nm,"block");
         return false
       }
+
+
+      async function loadCoffeeData()
+      {
+
+        const response = await fetch("coffee/BqCoffeesSmal.json");
+        const coffeeData = await response.json();
+        /*const coffees = coffeeData.map(coffee => [
+            coffee.coffee_name,
+            coffee.processing,
+            coffee.origin,
+            coffee.height,
+            coffee.taste_descriptors,
+            coffee.roast_date,
+            coffee.image_des,
+            coffee.my_experience]);*/
+        /*document.getElementById("output").textContent = JSON.stringify(coffees, null, 4);*/
+
+        return coffeeData;
+      }
+      let lastloaded=0;
+      let loaduntil=30;
+      let coffeelistlenght=0;
+      async function makeCoffeeList()
+      {
+        const coffees= await loadCoffeeData();
+        console.log(coffees)
+        coffeelistlenght=coffees.BEANS.length;
+        for (i=lastloaded;i<loaduntil;i++)
+        {
+          var a = coffees.BEANS.length-i-1
+          if (coffees.BEANS[a].frozenId==""){
+            element=`
+            <div class="coffeecard" style="max-width: 100%;">
+                <div class="cf_h_container" style="justify-content: start;">
+                    <div style="width: 30%; align-self: flex-start;">
+                        <pre style="color: black;" >${coffees.BEANS[a].name} #${a}</pre>
+                        <div style="width: 100%;" >
+                            <img src="coffee/imagesSmal/${coffees.BEANS[a].attachments[0]}" style="max-height: 200px; max-width: 200px">
+                        </div>
+                        <pre style="color: black; overflow-x: wrap;" >Roaster: ${coffees.BEANS[a].roaster} -- Taste Notes:${coffees.BEANS[a].aromatics}</pre>
+                    </div>
+                    <div class="coffeedesc" style="align-self: center; margin: auto; display: block">
+                        <p>Origin: ${coffees.BEANS[a].bean_information[0].country}</p>
+                        <p>Region: ${coffees.BEANS[a].bean_information[0].region}</p>
+                        <p>Variety: ${coffees.BEANS[a].bean_information[0].variety}</p>
+                        <p>Processing: ${coffees.BEANS[a].bean_information[0].processing}</p>
+                        <p>Elevation: ${coffees.BEANS[a].bean_information[0].elevation}</p>
+                    </div>
+                    <div style="align-self: center; margin: auto;">
+                    <h2>Rating</h2>
+                    <h2>${coffees.BEANS[a].rating}</h2>
+                    </div>
+                </div>
+            </div>`;
+            document.getElementById("cof").innerHTML+=element;
+            lastloaded=i+1;
+          }
+
+        }
+      }
+      function clamp(val,min,max){
+        if (val<min)
+        {
+          return min;
+        }
+        if(val > max){return max;}
+        return val;
+      }
+      function extendCoffeeLoadRange()
+      {
+        let load_range=30;
+        loaduntil+=load_range;
+        lastloaded=clamp(lastloaded,0,coffeelistlenght);
+        makeCoffeeList();
+      }
+
+
+      async function loadTexts()
+      {
+        const response = await fetch("texts.json");
+        const textData = await response.json();
+        const textList = await textData;
+
+        for (i=0;i<textList.length;i++)
+        {
+           element=`
+             <a href="${textList[i].link}">•${textList[i].name} </a><sub>${textList[i].date}</sub>
+             <br>
+             `;
+          document.getElementById("text_selection").innerHTML+=element;
+          }
+        return;
+      }
+
     </script>
 
-    <h1 style="font-size: 46;">TBD</h1>
+    <h1 style="font-size: 46;">Alterntive Index TBD</h1>
 </head>
 
 
-<body style="background-color: black; <!--background-image: url('bg.png');-->">
-    <div class="h_container">
-        <div class="centralspace" style="border-left: 0px; height: 100%; width: 50%; min-width: 700px;">
-            <div class="h_container" style="height: 200px; text-align: center; margin-bottom: 0px;">
-                <div class="navbar" style="height: 100%; background-color: var(--bg_color); text-align: start; width: 25%;">
+<body style="background-image: url('bg.png');" onload="makeCoffeeList(); loadTexts();" >
+    <link rel="icon" type="image/x-icon" href="icon.png">
+    <div class="h_container" style="max-width: 100%;">
+        <!--left bar -->
+        <div class="leftbars">
+            <div class="navbar" style="text-align: start;">
                     <a onclick="javascript:changeCenter('--home_dis')">> Home</a>
                     <br>
                     <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
@@ -39,47 +136,146 @@
                     <a onclick="changeCenter('--home_dis')">> Games</a>
                     <br>
                     <a onclick="changeCenter('--me_dis')">> Info about me</a>
-                </div>
-               <!-- -- <img src="lovarcana.png" style="border-radius: 4px; margin-top: 100px; margin-left: -20%; position: absolute; transform: rotate(45deg); max-width: 10%; border: 0.5vw solid var(--bg1_color);"> --->
-               <div style="width: 20px; margin-left: -22%; position: absolute; margin-right: 0px; margin-top: -2000px; background-color: var(--bg1_color); height: 2000%;">hello</div>
-               <div class="h_container" style="border: 2% solid var(--bg_color); height: 100%; border-radius: 10px; background-color: var(--bg_color); width: 75%;">
-                    <div style="width: 60%;">
-                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
-                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
-                        <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
-                    </div>
-                    <img src="me.png" style="border-radius: 50%; max-height: 50%; border-width: 6px; border-color: var(--bg_color); border-style: solid; margin-top: 1%;">
-                </div>
-            </div>
-
-            <div style="margin-left: -50%; margin-top: 0%; position: absolute; width: 200%; height: 20px; background-color: var(--bg1_color); color: var(--bg1_color);">
 
             </div>
-            <div class="h_container" style="margin-top: 20px; height: 58%; text-align: center; align-self: flex-end;">
-                <div class="navbar" style="height: 100%; background-color: var(--bg_color); text-align: start; width: 25%;">
-                    <a onclick="javascript:changeCenter('--home_dis')">> Home</a>
-                    <br>
-                    <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
-                    <br>
-                    <a onclick="javascript:changeCenter('--photo_dis')">> Photoghrapy</a>
-                    <br>
-                    <a onclick="changeCenter('--coffee_dis')">> Coffees</a>
-                    <br>
-                    <a onclick="changeCenter('--home_dis')">> Games</a>
-                    <br>
-                    <a onclick="changeCenter('--me_dis')">> Info about me</a>
-                </div>
-                <div class="h_container" style="border: 2% solid var(--bg_color); border-radius: 10px;  background-color: var(--bg_color); width: 75%; height: 100%;">
-                    <div style="width: 60%;">
-                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
-                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
-                        <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
-                    </div>
-                    <img src="me.png" style="border-radius: 50%; max-height: 50%; border-width: 6px; border-color: var(--bg_color); border-style: solid; margin-top: 1%;">
-                </div>
+            <div class="story" style="align-items: center;">
+                    <p>Status</p>
+                    <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
+                    <address>Ağaç oldum</address>
+                    <address>Son 2/3 gündür aşırı mutluyum</address>
             </div>
-
         </div>
+        <!--center space--->
+        <div class="centralspace">
+            <!--home start-->
+            <div style="display: var(--home_dis);">
+                <div style="height: 20px;"></div>
+                <div class="h_container" style="padding-bottom: 16px;">
+                    <div style="width: 60%;">
+                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
+                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
+                        <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
+                    </div>
+                    <img src="me.png" style="border-radius: 50%; width: 30%; border-width: 6px; border-color: var(--bg_color); border-style: solid;">
+                </div>
+
+                <!--Who I am box -->
+                <div class="centerboxelement">
+                    <q>Who is NJot</q>
+                    <div style="height: 20px;"></div>
+                    <!--<q>Let them know who I am</q><sub>After Forever</sub>
+                    <div style="height: 20px;"></div>-->
+                    <div class="h_container">
+                        <div class="centerboxelement" style="text-align: start; background-color: var(--bg1_color);">
+                            <h3 style="margin-top: 5px; color: var(--txt_color);">me:</h3>
+                            <div style="margin-left: 3%;">
+                                <p>>>Age: 18</p>
+                                <p>>>Birthday: 27/06</p>
+                                <p>>City: İstanbul</p>
+                            </div>
+                        </div>
+                        <div class="centerboxelement" style="text-align: start; background-color: var(--bg1_color);">
+                            <h3 style="margin-top: 5px; color: var(--txt_color);">favorites:</h3>
+                            <div style="margin-left: 3%;">
+                                <p>>>Color: Purple</p>
+                                <p>>>Food: Bechamel Baked Chicken?</p>
+                                <p>>>Animal: Cat</p>
+                            </div>
+                        </div>
+                        <div class="centerboxelement" style="text-align: start; background-color: var(--bg1_color); width: 50%;">
+                            <h3 style="margin-top: 5px; color: var(--txt_color);">hobby/likes:</h3>
+                            <div class="h_container" style="padding-top: 0 ;">
+                                <div style="margin-left: 3%;">
+                                    <p style="margin-top: 0px;">>>City Planning </p>
+                                    <p>>>Specialty Coffee</p>
+                                    <p>>>Photography </p>
+                                    <p>>>Architecture </p>
+                                </div>
+                                <div style="margin-left: 3%;">
+                                    <p style="margin-top: 0px;">>>Video Games </p>
+                                    <p>>>Video Essays</p>
+                                    <p>>>Reading</p>
+                                    <p>>>Traveling</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: 10px;"></div>
+                    <a onclick="changeCenter('--me_dis')">>If you want to learn more about me<</a>
+                </div>
+                <div class="centerboxelement">
+                    <div class="h_container" style="height: 20%;">
+                        deneme
+
+                    </div>
+                </div>
+            </div>
+            <!--home end-->
+            <!--texts start -->
+            <div style="display: var(--texts_dis); align-items: start;">
+                <p class="heading">I write some sort of blog/article/diary thing</p>
+                <div style="text-align: left; margin-left: 5%;" id="text_selection">
+                </div>
+            </div>
+            <!--texts end -->
+            <!--photos start -->
+            <div style="display: var(--photo_dis);">
+                <p class="heading">Some Pictures that I took</p>
+                <p>tba galleries with specific themes and dates</p>
+                <div class="row">
+                    <div class="column">
+                        <img src="photography/1.jpg">
+                        <img src="photography/2.jpg">
+                        <img src="photography/3.jpg">
+                        <img src="photography/4.jpg">
+                        <img src="photography/5.jpg">
+                        <img src="photography/7.jpg">
+                        <img src="photography/8.jpg">
+                    </div>
+                    <div class="column">
+                        <img src="photography/9.jpg">
+                        <img src="photography/10.jpg">
+                        <img src="photography/11.jpg">
+                        <img src="photography/12.jpg">
+                        <img src="photography/13.jpg">
+                        <img src="photography/14.jpg">
+                        <img src="photography/15.jpg">
+                        <img src="photography/16.jpg">
+                    </div>
+                </div>
+            </div>
+            <!--photos end -->
+            <!--coffees start-->
+            <div style="display: var(--coffee_dis);">
+                <div style="margin-top:-10px; background-color: var(--bg1_color); width: 100%; flex: shrink; display: block; position: static;">
+                    <h2 style="color: peachpuff;" >Coffees...<h2>
+                </div>
+                <div style="padding-top: 70px;" id="cof">
+                </div>
+                <button onclick="extendCoffeeLoadRange();">load more</button>
+            </div>
+            <!--coffees end-->
+
+            <!-- me start -->
+            <div style="display: var(--me_dis); text-align: start;">
+                <p>
+                    I am TBD an 18 year old highschooler from Türkiye living currently in İstanbul. 
+                    
+                </p>
+            </div>
+        </div>
+
+        <!--right bar -->
+        <div class="rightbars">
+            <div class="navbar">
+                    <a>Work in Progress</a>
+            </div>
+            <div class="story" style="align-items: center;">
+                    <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
+                    <p>Instagram Story'ish Update?s</p>
+            </div>
+        </div>
+
     </div>
 
 </body>
