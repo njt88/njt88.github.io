@@ -1,39 +1,74 @@
 {
-
   "PHOTOS": [
-        {
-          "name":"1",
-          "url":"1.jpg",
-          "desc":"coffee"
-        },
-        {
-          "name":"2",
-          "url":"2.jpg",
-          "desc":"coffee"
-        },
-        {
-          "name":"3",
-          "url":"3.jpg",
-          "desc":"coffee"
-        },
-        {
-          "name":"4",
-          "url":"4.jpg",
-          "desc":"coffee"
-        },
-        {
-          "name":"5",
-          "url":"5.jpg",
-          "desc":"coffee"
-        },
-        {
-          "name":"6",
-          "url":"6.jpg",
-          "desc":"coffee"
-        },
-    
-    
+    {
+      "name": "Coffee",
+      "url": "1.jpg",
+      "desc": "The World reflected on a cup of coffee"
+    },
+    {
+      "name": "Park in Schoeneberg",
+      "url": "2.jpg",
+      "desc": "A Park in Schoeneberg Berlin"
+    },
+    {
+      "name": "Swan in a lake",
+      "url": "3.jpg",
+      "desc": "A Swan in a lake"
+    },
+    {
+      "name": "4",
+      "url": "4.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "5",
+      "url": "5.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "6",
+      "url": "6.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "7",
+      "url": "7.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "8",
+      "url": "8.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "9",
+      "url": "9.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "10",
+      "url": "10.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "11",
+      "url": "11.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "12",
+      "url": "12.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "13",
+      "url": "13.jpg",
+      "desc": "coffee"
+    },
+    {
+      "name": "14",
+      "url": "14.jpg",
+      "desc": "coffee"
+    }
   ]
-
-  
 }

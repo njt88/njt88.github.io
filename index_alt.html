@@ -99,20 +99,21 @@
       {
         const response = await fetch("photos.json");
         const photoData = await response.json();
-        const photoList = await tphotoData;
-
-        for (i=0;i<photoList.length;i++)
+        const photoList = await photoData;
+        console.log(photoList);
+        for (i=0;i<photoList.PHOTOS.length;i++)
         {
            element=`
-             <img src="${photoList.PHOTOS[i].url}" >
+             <img src="photography/${photoList.PHOTOS[i].url}" >
              `;
-            if (true)
+           console.log(element);
+            if (i&1)
             {
                document.getElementById("photoColumn0").innerHTML+=element;
-            }
+               }
             else
             {
-                document.getElementById("photoColumn1").innerHTML+=element;
+              document.getElementById("photoColumn1").innerHTML+=element;
             }
           }
         return;
@@ -152,7 +153,7 @@
                     <br>
                     <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
                     <br>
-                    <a onclick="javascript:changeCenter('--photo_dis')">> Photoghrapy</a>
+                    <a onclick="javascript:changeCenter('--photo_dis');">> Photoghrapy</a>
                     <br>
                     <a onclick="changeCenter('--coffee_dis')">> Coffees</a>
                     <br>
@@ -227,9 +228,18 @@
                     <a onclick="changeCenter('--me_dis')">>If you want to learn more about me<</a>
                 </div>
                 <div class="centerboxelement">
-                    <div class="h_container" style="height: 20%;">
-                        deneme
-
+                    <div style="max-height: 30%;">
+                        <h2>The Media That I like</h2>
+                        <div class="h_container" style="overflow-x: hidden; max-height: 100%; justify-content: start;">
+                           <div class="media_box">
+                               <img src="stamps/fmab.png">
+                               <img src="stamps/celeste.png">
+                               <img src="stamps/gg.png">
+                               <img src="stamps/nightwish.png">
+                               <img src="stamps/persona3.png">
+                               <img src="stamps/silksong.png">
+                           </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -247,10 +257,10 @@
                 <p>tba galleries with specific themes and dates</p>
                 <div class="row">
                     <div class="column" id="photoColumn0">
-                        
+
                     </div>
                     <div class="column" id="photoColumn1">
-                        
+
                     </div>
                 </div>
             </div>
@@ -262,6 +272,7 @@
                 </div>
                 <div style="padding-top: 70px;" id="cof">
                 </div>
+
                 <button onclick="extendCoffeeLoadRange();">load more</button>
             </div>
             <!--coffees end-->
@@ -269,8 +280,8 @@
             <!-- me start -->
             <div style="display: var(--me_dis); text-align: start;">
                 <p>
-                    I am TBD an 18 year old highschooler from Türkiye living currently in İstanbul. 
-                    
+                    I am TBD an 18 year old highschooler from Türkiye living currently in İstanbul.
+
                 </p>
             </div>
         </div>
