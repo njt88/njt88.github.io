@@ -99,6 +99,30 @@
     margin-right: 2%;
     margin-bottom: 2%;
 }
+.linksBox
+{
+    height: auto;
+    padding: 10px;
+    background-color: var(--bg1_color);
+    border: 10px ;
+    border-radius: 10px;
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-bottom: 2
+}
+
+.linksBox img
+{
+    margin-right: 5px;
+    margin-left: 5px;
+    width: 2vw;
+    height: 2vw;
+    display: block;
+}
+.linksBox img:hover
+{
+    opacity: 0.5;
+}
 .centralspace
 {
     padding: 10px;
@@ -107,7 +131,7 @@
     margin-bottom: 2%;
     border-color: var(--rose_wood);
     background-color: var(--bg1_color);
-    height: 700px;
+    max-height: 80vh;
     overflow-x: hidden;
     -ms-overflow-style: none;
     scrollbar-width: none;

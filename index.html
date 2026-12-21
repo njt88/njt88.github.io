@@ -3,7 +3,7 @@
 <html>
 
 <head>
-    <title>Njt</title>
+    <title>Thenejo's Corner of the Internet</title>
     <link rel="stylesheet" href="style.css">
 
     <script>
@@ -41,8 +41,7 @@
       let lastloaded=0;
       let loaduntil=30;
       let coffeelistlenght=0;
-      async function makeCoffeeList()
-      {
+      async function makeCoffeeList(){
         const coffees= await loadCoffeeData();
         console.log(coffees)
         coffeelistlenght=coffees.BEANS.length;
@@ -87,16 +86,14 @@
         if(val > max){return max;}
         return val;
       }
-      function extendCoffeeLoadRange()
-      {
+      function extendCoffeeLoadRange(){
         let load_range=30;
         loaduntil+=load_range;
         lastloaded=clamp(lastloaded,0,coffeelistlenght);
         makeCoffeeList();
       }
 
-      async function loadPictures()
-      {
+      async function loadPictures(){
         const response = await fetch("photos.json");
         const photoData = await response.json();
         const photoList = await photoData;
@@ -119,9 +116,7 @@
         return;
       }
 
-
-      async function loadTexts()
-      {
+      async function loadTexts(){
         const response = await fetch("texts.json");
         const textData = await response.json();
         const textList = await textData;
@@ -136,48 +131,63 @@
           }
         return;
       }
+      function resetCenterScroll(){
+        document.getElementById("center_space").scrollTo(0,0);
+      }
+      </script>
 
-    </script>
-
-    <h1 style="font-size: 46;">Alterntive Index TBD</h1>
+    <h1 style="font-size: 46;">-Thenejo's Corner of the Internet-</h1>
 </head>
 
 
-<body style="background-image: url('bg.png');" onload="makeCoffeeList(); loadTexts(); loadPictures();" >
+<body style="background-color: var(--bg_color);" onload="makeCoffeeList(); loadTexts(); loadPictures();" >
     <link rel="icon" type="image/x-icon" href="icon.png">
     <div class="h_container" style="max-width: 100%;">
         <!--left bar -->
         <div class="leftbars">
             <div class="navbar" style="text-align: start;">
-                    <a onclick="javascript:changeCenter('--home_dis')">> Home</a>
+                    <a onclick="javascript:changeCenter('--home_dis'); javascript:resetCenterScroll();">> Home</a>
                     <br>
-                    <a onclick="javascript:changeCenter('--texts_dis')">> Texts</a>
+                    <a onclick="javascript:changeCenter('--texts_dis'); javascript:resetCenterScroll();">> Texts</a>
                     <br>
-                    <a onclick="javascript:changeCenter('--photo_dis');">> Photoghrapy</a>
+                    <a onclick="javascript:changeCenter('--photo_dis'); javascript:resetCenterScroll();">> Photoghrapy</a>
                     <br>
-                    <a onclick="changeCenter('--coffee_dis')">> Coffees</a>
+                    <a onclick="changeCenter('--coffee_dis'); javascript:resetCenterScroll();">> Coffees</a>
+                    <!--<br>
+                    <a onclick="changeCenter('--home_dis')">> Games</a>-->
                     <br>
-                    <a onclick="changeCenter('--home_dis')">> Games</a>
-                    <br>
-                    <a onclick="changeCenter('--me_dis')">> Info about me</a>
+                    <a onclick="changeCenter('--me_dis'); javascript:resetCenterScroll();">> Info about me</a>
 
             </div>
             <div class="story" style="align-items: center;">
                     <p>Status</p>
                     <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
                     <address>Ağaç oldum</address>
-                    <address>Son 2/3 gündür aşırı mutluyum</address>
+                    <address>Son birkaç gündür aşırı mutluyum</address>
+            </div>
+            <div class="linksBox">
+                <div class="h_container" style="">
+                    <a href="https://www.instagram.com/nejat_ulusal/">
+                        <img src="external_link_images/instagram.webp">
+                    </a>
+                    <a href="https://thenejo.itch.io/">
+                        <img src="external_link_images/itch_logo.png">
+                    </a>
+                    <a href="https://vsco.co/thenejo/gallery">
+                        <img src="external_link_images/vsco_logo.png">
+                    </a>
+                </div>
             </div>
         </div>
         <!--center space--->
-        <div class="centralspace">
+        <div class="centralspace" id="center_space">
             <!--home start-->
             <div style="display: var(--home_dis);">
                 <div style="height: 20px;"></div>
                 <div class="h_container" style="padding-bottom: 16px;">
                     <div style="width: 60%;">
-                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">NJot</p>
-                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am NJot:</p>
+                        <p style="margin-bottom: 10px; text-align: left; font-family: monospace; font-size: 36px;">Thenejo</p>
+                        <p style="margin-bottom: 0px;margin-top: 0%; margin-left: 3%; font-family: monospace; font-size: 24px; text-align: left;">- Hi I am Thenejo:</p>
                         <p style="margin-top: 10px; margin-left: 10%; font-family: monospace; font-size: 20px; text-align: left;">a person trying their best</p>
                     </div>
                     <img src="me.png" style="border-radius: 50%; width: 30%; border-width: 6px; border-color: var(--bg_color); border-style: solid;">
@@ -224,14 +234,15 @@
                             </div>
                         </div>
                     </div>
-                    <div style="height: 10px;"></div>
-                    <a onclick="changeCenter('--me_dis')">>If you want to learn more about me<</a>
+                    <!-- <div style="height: 10px;"></div> --->
+                   <!-- -- <a onclick="changeCenter('--me_dis')">>If you want to learn more about me<</a> -->
                 </div>
                 <div class="centerboxelement">
                     <div style="max-height: 30%;">
-                        <h2>The Media That I like</h2>
+                        <h2 style="margin-top: 1px;">More Stuff that I like:</h2>
                         <div class="h_container" style="overflow-x: hidden; max-height: 100%; justify-content: start;">
-                           <div class="media_box">
+
+                            <div class="media_box">
                                <img src="stamps/fmab.png">
                                <img src="stamps/celeste.png">
                                <img src="stamps/gg.png">
@@ -280,8 +291,17 @@
 
             <!-- me start -->
             <div style="display: var(--me_dis); text-align: start;">
-                <p>
-                    I am TBD an 18 year old highschooler from Türkiye living currently in İstanbul.
+                <p style="font-size: 18px;">
+                    (So this is very quickly wirtten so that this part doesn't sit as empty)
+                    <br>
+                    Hello I am Thenejo an 18 year old highschooler from İstanbul/Türkiye. I really need to think about something to describe who I am I really couldn't write
+                    this even after like 10 tries ...
+                    <br>
+                    <br>
+                    I am here because I want to have a place for my online expression that isn't dictated nor accessed through the popular social media platforms of our day.
+                    As I find their algorithms and way of functioning to be overly manipulative and their data policies clearly intrusive. I also really love sharing the stuff
+                    that I do and learn about but am usually faced with the problem of having no real platform to share them on. Especially when I want something to only be seen
+                    by my friends that would go the extra click to see what I am up to.
 
                 </p>
             </div>
@@ -292,10 +312,7 @@
             <div class="navbar">
                     <a>Work in Progress</a>
             </div>
-            <div class="story" style="align-items: center;">
-                    <img src="durum.jpeg" style="border-radius: 10px; margin: auto; display: block; width: 150px; height: auto;">
-                    <p>Instagram Story'ish Update?s</p>
-            </div>
+
         </div>
 
     </div>
