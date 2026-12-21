@@ -95,6 +95,29 @@
         makeCoffeeList();
       }
 
+      async function loadPictures()
+      {
+        const response = await fetch("photos.json");
+        const photoData = await response.json();
+        const photoList = await textData;
+
+        for (i=0;i<photoList.length;i++)
+        {
+           element=`
+             <img src="${photoList.PHOTOS[i]}" >
+             `;
+            if (i&1)
+            {
+               document.getElementById("photoColumn0").innerHTML+=element;
+            }
+            else
+            {
+                document.getElementById("photoColumn1").innerHTML+=element;
+            }
+          }
+        return;
+      }
+
 
       async function loadTexts()
       {
@@ -119,7 +142,7 @@
 </head>
 
 
-<body style="background-image: url('bg.png');" onload="makeCoffeeList(); loadTexts();" >
+<body style="background-image: url('bg.png');" onload="makeCoffeeList(); loadTexts(); loadPictures();" >
     <link rel="icon" type="image/x-icon" href="icon.png">
     <div class="h_container" style="max-width: 100%;">
         <!--left bar -->
@@ -223,24 +246,11 @@
                 <p class="heading">Some Pictures that I took</p>
                 <p>tba galleries with specific themes and dates</p>
                 <div class="row">
-                    <div class="column">
-                        <img src="photography/1.jpg">
-                        <img src="photography/2.jpg">
-                        <img src="photography/3.jpg">
-                        <img src="photography/4.jpg">
-                        <img src="photography/5.jpg">
-                        <img src="photography/7.jpg">
-                        <img src="photography/8.jpg">
+                    <div class="column" id="photoColumn0">
+                        
                     </div>
-                    <div class="column">
-                        <img src="photography/9.jpg">
-                        <img src="photography/10.jpg">
-                        <img src="photography/11.jpg">
-                        <img src="photography/12.jpg">
-                        <img src="photography/13.jpg">
-                        <img src="photography/14.jpg">
-                        <img src="photography/15.jpg">
-                        <img src="photography/16.jpg">
+                    <div class="column" id="photoColumn1">
+                        
                     </div>
                 </div>
             </div>
